@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be Mine? ❤️</title>
+    <meta property="og:title" content="A Sweet Valentine's Proposal">
+    <meta property="og:description" content="Check out this cute proposal!">
+    <meta property="og:image" content="https://example.com/your-heart-image.jpg"> <!-- Replace with a pink heart image URL -->
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(to bottom, #FFB6C1, #FF69B4);
+            color: white;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        }
+        h1 {
+            font-size: 2.5em;
+            animation: fadeIn 2s ease-in;
+        }
+        p {
+            font-size: 1.2em;
+            animation: fadeIn 3s ease-in;
+        }
+        .hearts {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .heart {
+            position: absolute;
+            font-size: 2em;
+            animation: float 6s infinite linear;
+        }
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        button {
+            background: #FF69B4;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s;
+        }
+        button:hover {
+            transform: scale(1.1);
+        }
+        #confetti {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.imgur.com/8Km9tLL.gif') no-repeat center; /* Simple confetti GIF */
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    <div class="container">
+        <h1>Happy Valentine's Day, [TUBi]! ❤️</h1>
+        <p>From the moment we met, you've been my sunshine 🌞. Your smile lights up my world, and I can't imagine life without you. Will you be my valentine? 😘</p>
+        <p>I've loved every adventure with you – from our late-night talks to our silly inside jokes. You're my best friend and so much more. Let's make this official! 💕</p>
+        <button onclick="sayYes()">Yes, I'll be yours! ❤️</button>
+        <button onclick="share()">Share This Moment 🌹</button>
+    </div>
+    <div id="confetti"></div>
+
+    <script>
+        // Generate floating hearts
+        function createHearts() {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < 20; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 6 + 's';
+                heartsContainer.appendChild(heart);
+            }
+        }
+        createHearts();
+
+        // Handle "Yes" button
+        function sayYes() {
+            document.getElementById('confetti').style.display = 'block';
+            setTimeout(() => {
+                alert('Yay! I love you! 💖 Now, let's celebrate! 🎉');
+            }, 1000);
+        }
+
+        // Share button (opens social media share)
+        function share() {
+            const url = window.location.href;
+            const text = "Check out this adorable Valentine's proposal! ❤️ " + url;
+            if (navigator.share) {
+                navigator.share({ title: 'Valentine Proposal', text: text, url: url });
+            } else {
+                window.open('https://twitter.com/intent/tweet?text=' + encodeURIComponent(text), '_blank');
+            }
+        }
+    </script>
+</body>
+</html>
